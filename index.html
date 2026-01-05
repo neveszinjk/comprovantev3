@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Comprovante de Agendamento</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .comprovante {
+            width: 100%;
+            max-width: 540px;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .comprovante-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Campos dinâmicos posicionados sobre a imagem */
+        /* Nome - abaixo de "NOME" na seção Conta de destino */
+        /* Ajuste: +2px para direita e +4px para cima */
+        .campo-nome {
+            position: absolute;
+            top: calc(70% - 4px);
+            left: calc(6% + 2px);
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a1a;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Chave PIX - abaixo de "CHAVE PIX" na seção Conta de destino */
+        /* Ajuste: +2px para direita */
+        .campo-chave-pix {
+            position: absolute;
+            top: 76%;
+            left: calc(6% + 2px);
+            font-size: 14px;
+            font-weight: 400;
+            color: #1a1a1a;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Responsivo para mobile */
+        @media (max-width: 540px) {
+            .campo-nome,
+            .campo-chave-pix {
+                font-size: calc(14px * (100vw / 540));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="comprovante" id="comprovante">
+        <img src="comprovante-base.png" alt="Comprovante" class="comprovante-image">
+        <div class="overlay-container">
+            <div class="campo-nome" id="campoNome"></div>
+            <div class="campo-chave-pix" id="campoChavePix"></div>
+        </div>
+    </div>
+
+    <script>
+        // Função para pegar parâmetros da URL
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                nome: params.get('nome') || params.get('Nome') || '',
+                chavePix: params.get('chavePix') || params.get('ChavePix') || params.get('chavepix') || ''
+            };
+        }
+
+        // Preencher os campos com os valores da URL
+        function preencherCampos() {
+            const { nome, chavePix } = getUrlParams();
+            
+            document.getElementById('campoNome').textContent = nome.toUpperCase();
+            document.getElementById('campoChavePix').textContent = chavePix;
+        }
+
+        // Executar quando a página carregar
+        window.addEventListener('load', preencherCampos);
+    </script>
+</body>
+</html>
